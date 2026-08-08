@@ -10,12 +10,20 @@ units:
     file: "product/2026-07-14-cinerec-fork-bootstrap.md"
   - id: 2026-07-16-ai-editing-assistant
     domain: native
-    status: open
+    status: closed
     created: "2026-07-16"
-    last_updated: "2026-07-21"
+    last_updated: "2026-08-08"
     session_count: 8
     title: "AI 편집 어시스턴트 — 자연어 비디오 편집 패널"
     file: "native/2026-07-16-ai-editing-assistant.md"
+  - id: 2026-08-08-ai-chat-packaging-release
+    domain: native
+    status: open
+    created: "2026-08-08"
+    last_updated: "2026-08-08"
+    session_count: 1
+    title: "AI 채팅 패키징·릴리스 — 설치본에서만 터지는 버그와 v1.7.3"
+    file: "native/2026-08-08-ai-chat-packaging-release.md"
   - id: 2026-07-16-webcam-self-view
     domain: native
     status: open
@@ -41,6 +49,20 @@ units:
     title: "오픈소스 공개 + 홍보 전략"
     file: "product/2026-07-16-open-source-release-plan.md"
 weekly_summaries:
+  - week: "2026-W31"
+    file: "_weekly/2026-W31.md"
+    start: "2026-07-27"
+    end: "2026-08-02"
+    unit_count: 0
+    domains: []
+    generated_at: "2026-08-08"
+  - week: "2026-W30"
+    file: "_weekly/2026-W30.md"
+    start: "2026-07-20"
+    end: "2026-07-26"
+    unit_count: 3
+    domains: [native, product]
+    generated_at: "2026-08-08"
   - week: "2026-W29"
     file: "_weekly/2026-W29.md"
     start: "2026-07-13"

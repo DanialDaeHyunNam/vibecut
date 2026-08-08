@@ -107,7 +107,7 @@ ask_user)과 프로젝트별 대화 저장·세션 이어가기. 입력도 멀�
 - [ ] 재시작 후 AI 실검증 (2026-07-20 밤 main 변경): toAnchor("중앙에서 아래로" 지시)·자막 박스 스타일("굵게+padding 2배+radius 2배" 재시도)·좌표계 규약 준수 확인
 - [ ] 실기기 검증: 멀티모달(이미지/영상 첨부→Claude 전송), get_video_frames 스토리보드 생성 시간(긴 영상), 자막 dim 박스가 프리뷰·내보내기 동일한지
 - [ ] 실사용 검증 계속: ask_user 재질문 응답 후 맞춤 자동편집 완주 확인
-- [ ] 패키징 스모크 (`npm run build:mac`) — SDK external/asarUnpack + 240MB 바이너리 동작 확인
+- [x] 패키징 스모크 (`npm run build:mac`) — SDK external/asarUnpack + 240MB 바이너리 동작 확인 (2026-08-08 완료: 실제로 **버그를 잡아냄**. asarUnpack 자체는 정상이었으나 SDK가 asar 내부 경로를 집어 `spawn ENOTDIR` → `pathToClaudeCodeExecutable` 명시 전달로 수정, v1.7.3 발행. 상세는 [[2026-08-08-ai-chat-packaging-release]])
 - [x] 기능 단위 커밋 정리 (2026-07-19까지 기능 단위로 커밋 완료 — restyle_webcam/provider-policy/subscription-policy 등 개별 feat 커밋, 워킹 트리 클린)
 - [x] OpenAI/Gemini/Grok 프로바이더 (2026-07-17: OpenAI는 Codex CLI 구독 연동·Gemini는 Gemini CLI 구독 연동으로 구현 — 공용 stdio MCP 브리지(mcpBridge.cjs)+툴 호스트(유닉스 소켓) 경유로 툴 18종 공유. Grok은 API key 입력 UI만, 프로바이더는 coming-soon 유지)
 - [ ] Codex/Gemini 실기기 검증 — 두 CLI 모두 로컬 미설치라 spawn 경로(코덱스 exec resume, gemini 설정 주입)는 실제 CLI로 미확인. `npm i -g @openai/codex` 후 `codex login`, `npm i -g @google/gemini-cli` 후 로그인하고 실채팅 확인 필요
@@ -117,5 +117,9 @@ ask_user)과 프로젝트별 대화 저장·세션 이어가기. 입력도 멀�
 - [ ] A5 웹캠 로컬 배경 효과 (③ 설계 확정, 미구현): EditorState에 `webcamBackgroundEffect: "none"|"blur"|"remove"` + set_style 확장. 프리뷰 = VideoPlayback의 웹캠 DOM <video>(1962-2004 부근)를 효과 활성 시 canvas 파이프라인으로 스왑(rAF+세그멘테이션). 내보내기 = `src/lib/exporter/webcamFrameDrawing.ts:13-43 drawWebcamFrameImage`가 단일 초크포인트(gif도 동일 경로, 웹캠 있으면 네이티브 fastpath 이미 비활성). 의존성 @mediapipe/tasks-vision + selfie segmenter 모델을 caption-assets 패턴(extraResources)으로 오프라인 번들
 
 ## Notes
+**2026-08-08 closed** (8세션) — 기능 구축 서사는 여기까지. 이후 AI 패널 관련 작업은
+배포·검증 관점의 [[2026-08-08-ai-chat-packaging-release]]로 이어진다.
+미완 항목은 그 유닛의 "이월" 블록으로 옮겨 계속 추적한다.
+
 관련: [[2026-07-16-webcam-self-view]], [[2026-07-16-open-source-release-plan]].
 아키텍처 요약은 CLAUDE.md "AI 채팅 패널" 섹션, 플랜 원본은 ~/.claude/plans/linked-strolling-dahl.md.
