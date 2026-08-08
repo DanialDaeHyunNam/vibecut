@@ -1,5 +1,5 @@
 version: 1
-updated: 2026-07-21T07:29:50.991Z
+updated: 2026-08-08T02:58:32.192Z
 
 files:
   "electron/diagnostics/main-log-buffer.test.ts":
@@ -1540,10 +1540,16 @@ files:
     status: active
     source: "claude:Dan"
     created: 2026-07-16
-    last_modified: 2026-07-20T06:20:07.933Z
-    change_count: 10
+    last_modified: 2026-08-08T02:58:09.519Z
+    change_count: 12
     purpose: "Claude Code 프로바이더 — Agent SDK query() 세션, 스트리밍, 세션 resume, 인증 감지"
     change_log:
+      - date: 2026-08-08T02:58:09.519Z
+        action: edit
+        source: "claude:Dan"
+      - date: 2026-08-08T02:58:03.588Z
+        action: edit
+        source: "claude:Dan"
       - date: 2026-07-20T06:20:07.933Z
         action: edit
         source: "claude:Dan"
@@ -1830,5 +1836,16 @@ files:
     purpose: "최근 프로젝트 목록 저장소 — <userData>/recent-projects.json에 기록(최대 8, 중복 제거)·죽은 경로 lazy 정리, 빈 화면 원클릭 재오픈용"
     change_log:
       - date: 2026-07-20T14:52:52.273Z
+        action: write
+        source: "claude:Dan"
+  "electron/ai/providers/claudeCode.test.ts":
+    status: active
+    source: "claude:Dan"
+    created: 2026-08-08
+    last_modified: 2026-08-08T02:58:32.192Z
+    change_count: 1
+    purpose: ""
+    change_log:
+      - date: 2026-08-08T02:58:32.192Z
         action: write
         source: "claude:Dan"

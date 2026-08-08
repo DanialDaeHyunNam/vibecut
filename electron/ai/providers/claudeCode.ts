@@ -30,20 +30,34 @@ const MODELS: AiModelInfo[] = [
 ];
 
 /**
- * The Agent SDK vendors the Claude Code CLI as a native binary in a
- * platform-specific optional package, so no PATH lookup is needed — important
- * because the launchd-launched dev app has a minimal PATH. This probe only
- * powers the status check; the SDK resolves the binary itself when spawning.
+ * Where the Agent SDK's vendored native CLI lives, unpacked location first.
+ *
+ * The binary ships in a platform-specific optional package, so no PATH lookup
+ * is needed — important because the launchd-launched dev app has a minimal
+ * PATH. In a packaged build the ordering matters: electron-builder keeps the
+ * real binary in app.asar.unpacked but leaves the path listed in the archive
+ * too, and Electron's asar-aware `fs` reports the in-archive path as existing.
+ * `child_process` is not asar-aware, so spawning that one fails with ENOTDIR.
+ */
+export function vendoredClaudeBinaryCandidates(
+	appPath: string,
+	platform: string = process.platform,
+	arch: string = process.arch,
+): string[] {
+	const pkg = `@anthropic-ai/claude-agent-sdk-${platform}-${arch}`;
+	const bin = platform === "win32" ? "claude.exe" : "claude";
+	const unpacked = appPath.replace(/app\.asar(?=[/\\]|$)/, "app.asar.unpacked");
+	const bases = unpacked === appPath ? [appPath] : [unpacked, appPath];
+	return bases.map((base) => path.join(base, "node_modules", pkg, bin));
+}
+
+/**
+ * Resolved path of the vendored CLI. Powers the status check and is handed to
+ * the SDK explicitly — left to itself it resolves the binary relative to its
+ * own module, which sits inside app.asar in a packaged build.
  */
 function findVendoredClaudeBinary(): string | null {
-	const pkg = `@anthropic-ai/claude-agent-sdk-${process.platform}-${process.arch}`;
-	const bin = process.platform === "win32" ? "claude.exe" : "claude";
-	const appPath = app.getAppPath();
-	const candidates = [
-		path.join(appPath, "node_modules", pkg, bin),
-		path.join(appPath.replace(/app\.asar$/, "app.asar.unpacked"), "node_modules", pkg, bin),
-	];
-	return candidates.find((candidate) => existsSync(candidate)) ?? null;
+	return vendoredClaudeBinaryCandidates(app.getAppPath()).find(existsSync) ?? null;
 }
 
 /**
@@ -116,11 +130,17 @@ class ClaudeCodeSession implements AiChatSession {
 			tools,
 		});
 
+		const executable = findVendoredClaudeBinary();
+
 		this.activeQuery = query({
 			prompt: this.queue,
 			options: {
 				model: options.model,
 				systemPrompt: options.systemPrompt,
+				// Without this the SDK resolves the CLI relative to its own
+				// module — inside app.asar once packaged, which spawn can't
+				// enter (ENOTDIR). Fall back to its lookup if the probe missed.
+				...(executable ? { pathToClaudeCodeExecutable: executable } : {}),
 				// A stored Anthropic API key is the alternative to subscription
 				// login — inject it into the spawned CLI's environment.
 				...(options.apiKey

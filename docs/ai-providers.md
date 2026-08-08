@@ -65,8 +65,8 @@ binary and authenticates against the existing `~/.claude` login.
 
 A second discussion was process placement. The Agent SDK can run in the
 renderer or main. We chose **main** so the launchd-launched dev app's minimal
-PATH can't break binary resolution (the SDK resolves its vendored binary
-itself), and so no model traffic touches the renderer.
+PATH can't break binary resolution (the vendored binary is found by path, never
+by PATH lookup), and so no model traffic touches the renderer.
 
 **Decision.** Subscription auth via the Agent SDK, run in the main process,
 with a stored **Anthropic API key as an optional fallback** (added later when
@@ -84,6 +84,13 @@ session so conversation memory survives across chat turns and app restarts.
   config (CLAUDE.md, output styles).
 - Auth: `getStatus()` accepts a `~/.claude` login **or** a stored Anthropic
   key; when a key is present it's injected via the SDK's `env` option.
+- **`pathToClaudeCodeExecutable` is passed explicitly** — left to itself the
+  SDK resolves the vendored CLI relative to its own module, which sits inside
+  `app.asar` in a packaged build, and `child_process` cannot spawn through an
+  asar archive (`spawn ENOTDIR`). `vendoredClaudeBinaryCandidates()` tries the
+  `app.asar.unpacked` copy first; the in-archive path must not win, because
+  Electron's asar-aware `fs` reports it as existing while spawn still fails.
+  Dev has no asar, so this bug only ever reproduces in a packaged build.
 - **Naming constraint:** the internal id stays `claude-code` (persisted in
   settings) but the user-facing label is **"Claude"** — Anthropic's partner
   branding guidelines prohibit "Claude Code" as a product-facing name.
