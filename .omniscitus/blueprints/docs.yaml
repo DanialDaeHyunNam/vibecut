@@ -1,5 +1,5 @@
 version: 1
-updated: 2026-07-19T14:48:48.657Z
+updated: 2026-08-08T03:11:32.190Z
 
 files:
   "docs/architecture/native-bridge.md":
@@ -186,10 +186,16 @@ files:
     status: active
     source: "claude:Dan"
     created: 2026-07-19
-    last_modified: 2026-07-19T14:48:48.657Z
-    change_count: 1
+    last_modified: 2026-08-08T03:11:32.190Z
+    change_count: 3
     purpose: "AI 프로바이더별(Claude/Codex/Gemini/Grok/Decart) 논의→결정→구현 기록 — OSS 기여자용 결정 문서"
     change_log:
+      - date: 2026-08-08T03:11:32.190Z
+        action: edit
+        source: "claude:Dan"
+      - date: 2026-08-08T03:11:25.430Z
+        action: edit
+        source: "claude:Dan"
       - date: 2026-07-19T14:48:48.657Z
         action: write
         source: "claude:Dan"
