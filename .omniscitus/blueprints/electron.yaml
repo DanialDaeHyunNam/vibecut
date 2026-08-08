@@ -1542,7 +1542,7 @@ files:
     created: 2026-07-16
     last_modified: 2026-08-08T08:14:48.327Z
     change_count: 13
-    purpose: "Claude 프로바이더 — Agent SDK query() 세션, 스트리밍, 세션 resume, 인증 감지, vendored CLI 경로 해석(패키징 시 app.asar.unpacked 우선 → pathToClaudeCodeExecutable 명시)"
+    purpose: "Claude 프로바이더 — Agent SDK query() 세션, 스트리밍, 세션 resume, 인증 감지, 모델 카탈로그(MODELS: 서버 측 해석이라 추가는 데이터 한 줄), vendored CLI 경로 해석(패키징 시 app.asar.unpacked 우선 → pathToClaudeCodeExecutable 명시)"
     change_log:
       - date: 2026-08-08T08:14:48.327Z
         action: edit

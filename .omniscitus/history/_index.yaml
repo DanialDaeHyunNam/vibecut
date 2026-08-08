@@ -21,8 +21,8 @@ units:
     status: open
     created: "2026-08-08"
     last_updated: "2026-08-08"
-    session_count: 1
-    title: "AI 채팅 패키징·릴리스 — 설치본에서만 터지는 버그와 v1.7.3"
+    session_count: 2
+    title: "AI 채팅 패키징·릴리스 — 설치본 전용 버그와 모델 카탈로그"
     file: "native/2026-08-08-ai-chat-packaging-release.md"
   - id: 2026-07-16-webcam-self-view
     domain: native
