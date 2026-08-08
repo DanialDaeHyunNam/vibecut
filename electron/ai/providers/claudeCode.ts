@@ -22,9 +22,17 @@ import type {
 
 const MAX_TURNS = 12;
 
+/**
+ * Model IDs are resolved server-side — the vendored CLI passes `--model`
+ * straight through, so adding one here needs no SDK bump or rebuild. An ID the
+ * user's subscription can't serve comes back as a readable CLI error, and an ID
+ * dropped from this list falls back to the default (see useAiChat's model
+ * resolution), so retiring one is safe too.
+ */
 const MODELS: AiModelInfo[] = [
 	{ id: "claude-fable-5", label: "Fable 5" },
-	{ id: "claude-opus-4-8", label: "Opus 4.8", isDefault: true },
+	{ id: "claude-opus-5", label: "Opus 5", isDefault: true },
+	{ id: "claude-opus-4-8", label: "Opus 4.8" },
 	{ id: "claude-sonnet-5", label: "Sonnet 5" },
 	{ id: "claude-haiku-4-5", label: "Haiku 4.5" },
 ];
